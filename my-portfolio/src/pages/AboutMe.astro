@@ -2,6 +2,60 @@
 // Astro requires --- start and bottom 
 
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const experience = [
+  {
+    company: "JTC Corporation",
+    role: "Software Engineer Intern (Robotics)",
+    dates: "May 2026 – Present",
+    points: [
+      "Maintain live autonomous mobile robot (AMR) deployments across 3–4 towers in Punggol Digital District, diagnosing and fixing navigation and behaviour issues in production.",
+      "Extended the Open-RMF integration for an AMR platform, connecting it to fleet management and building systems (lifts, doors) through RMF adapters and ROS 2 topics.",
+      "Trace faults between robots and Open-RMF across 3 robot platforms, and set up a ROS 2 + Gazebo simulation environment to prototype robot behaviours.",
+      "Built a web dashboard for robot monitoring and task dispatch, an LLM-powered natural-language task dispatcher using MCP, and a CLI tool that combines demo setup, Kubernetes monitoring and LLM-assisted log diagnostics.",
+    ],
+    links: [
+      { label: "Robot Task Chatbot", href: "/projects/capstone-robot-task-chatbot" },
+      { label: "Robotics Simulation Tools", href: "/projects/robotics-simulation-tools" },
+    ],
+  },
+  {
+    company: "DigiPen–Singapore Institute of Technology",
+    role: "Teaching Assistant",
+    dates: "Sep 2024 – May 2026",
+    points: [
+      "Explain programming concepts and coursework to first-year students through the Academic Support Centre.",
+    ],
+  },
+  {
+    company: "Singapore Institute of Technology",
+    role: "Student Research Assistant",
+    dates: "Jun 2024 – Jan 2025",
+    points: [
+      "Built AI tools for chemical engineering applications.",
+      "Researched and evaluated how LLMs can improve risk assessment processes.",
+    ],
+  },
+  {
+    company: "Learna Systems Pte Ltd",
+    role: "Software Developer Intern",
+    dates: "Feb 2021 – Apr 2021",
+    points: [
+      "Developed a cross-platform mobile app in a team using Apache Cordova, PHP, HTML and CSS.",
+    ],
+  },
+  {
+    company: "Kajaani University of Applied Sciences, Finland",
+    role: "Lead Gameplay Programmer & Game Designer (overseas internship)",
+    dates: "Jun 2019 – Aug 2019",
+    points: [
+      "Built a commercial horror game in Unreal Engine in 7 weeks with an international team.",
+    ],
+    links: [
+      { label: "Class Dismissed", href: "/projects/class-dismissed" },
+    ],
+  },
+];
 ---
 
 <BaseLayout title="About Me | Gideon Francis">
@@ -20,17 +74,64 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </h1>
       </div>
 
-    <p class="text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl font-sans">
-        This is where you can find out more about me! My educational path, my co-curricular activities (CCA) and my
-        experiences.
-        <br>
-        <br>
-        A little bit about me, I graduated from Game Development and Technology in Nanyang Polytechnic's School of Interactive and Digital Media. I've always had an interest
-        in games since young, playing them throughout my childhood. Starting with games like Warcraft 3 and Habbo Hotel. It's because of these games that inspired me to enter
-        game development in polytechnic. From there, I went into Digipen's Real-time Interactive Simulations. This went further into game development and software development.
-        It was what made me realise that there is more than just games. Game engines and software was also a fun venture to explore. 
-    </p>
+      <div class="space-y-4 text-sm md:text-base leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-2xl font-sans">
+        <p>
+          I'm a final-year Computer Science student in Real-Time Interactive Simulation at DigiPen–Singapore Institute of Technology,
+          currently working as a Software Engineer Intern in robotics at JTC.
+        </p>
+        <p>
+          I've loved games since I was young. Warcraft 3 and Habbo Hotel are what led me to study Game Development and Technology at
+          Nanyang Polytechnic. At DigiPen I found that I enjoy what sits underneath games just as much, and I led the engine architecture
+          for two custom C++ engines, <a href="/projects/carmicah-engine" class="text-indigo-600 dark:text-indigo-400 hover:underline">Carmicah</a>
+          and <a href="/projects/slice-engine" class="text-indigo-600 dark:text-indigo-400 hover:underline">Slice</a>.
+        </p>
+        <p>
+          Today I apply the same real-time systems thinking to autonomous robots: keeping AMRs running across Punggol Digital District,
+          extending their Open-RMF integrations with lifts and doors, and building tools that bring LLMs into robot workflows.
+        </p>
+      </div>
+    </div>
 
+  </section>
+
+  <section class="mt-20 space-y-6">
+    <div class="border-b border-zinc-200 dark:border-zinc-800 pb-2">
+      <h3 class="text-xs uppercase font-bold tracking-wider text-zinc-500 dark:text-zinc-400">Experience</h3>
+    </div>
+    <div class="space-y-10">
+      {experience.map(job => (
+        <div class="space-y-2 font-sans">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h4 class="font-bold text-zinc-900 dark:text-zinc-200">{job.company}</h4>
+            <span class="text-xs font-mono text-zinc-500">{job.dates}</span>
+          </div>
+          <p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">{job.role}</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 max-w-3xl">
+            {job.points.map(point => <li>{point}</li>)}
+          </ul>
+          {job.links && (
+            <p class="text-xs text-zinc-500 pt-1">
+              Related:{" "}
+              {job.links.map((link, i) => (
+                <>{i > 0 && " · "}<a href={link.href} class="text-indigo-600 dark:text-indigo-400 hover:underline">{link.label}</a></>
+              ))}
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-20 mb-20 space-y-6">
+    <div class="border-b border-zinc-200 dark:border-zinc-800 pb-2">
+      <h3 class="text-xs uppercase font-bold tracking-wider text-zinc-500 dark:text-zinc-400">Achievements</h3>
+    </div>
+    <ul class="space-y-3 font-sans text-sm text-zinc-600 dark:text-zinc-400">
+      <li><span class="font-semibold text-zinc-900 dark:text-zinc-200">Nanyang Polytechnic Director's List</span> &middot; Year 1 (Sem 1 &amp; 2), Year 2 (Sem 1), Year 3 (Sem 1 &amp; 2)</li>
+      <li><span class="font-semibold text-zinc-900 dark:text-zinc-200">International Game Concept Challenge</span> &middot; Gold Award</li>
+      <li><span class="font-semibold text-zinc-900 dark:text-zinc-200">SIDM Club</span> &middot; Head of Recruitment and Welfare, Executive Committee</li>
+      <li><span class="font-semibold text-zinc-900 dark:text-zinc-200">Leadership and Character Development (SIDM Club)</span> &middot; Silver Award</li>
+    </ul>
   </section>
 </BaseLayout>
 
