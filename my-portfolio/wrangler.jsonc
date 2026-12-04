@@ -5,5 +5,7 @@
   // Static site: Cloudflare serves the Astro build output directly, no Worker script needed.
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Needed by `npx wrangler preview`, which Workers Builds runs for non-production branches.
+  "previews": {}
 }
