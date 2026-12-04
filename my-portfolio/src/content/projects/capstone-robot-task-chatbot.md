@@ -18,7 +18,7 @@ The system is split into three layers, all brought up with a single `docker comp
 
 * **React + TypeScript frontend:** a chat SPA that streams responses over Server-Sent Events, renders task summaries with a *Confirm & Dispatch* button, and hosts the telemetry dashboard, floor-plan map and missions panel.
 * **FastAPI orchestration server:** runs the agentic tool-calling loop with **Google Gemini** (via the `google-genai` SDK), keeps per-session conversation history, and exposes REST endpoints for the dashboard and map.
-* **MCP backend (FastMCP):** owns all robot domain logic: the robot registry, building waypoint dictionary, task payload builders and calls to the JTC ODP API, authenticated with OAuth 2.0 client credentials through Amazon Cognito. Access tokens are cached in memory and never exposed to the LLM. The orchestrator talks to it over the **Model Context Protocol** via stdio.
+* **MCP backend (FastMCP):** owns all robot domain logic: the robot registry, building waypoint dictionary, task payload builders and authenticated calls to the JTC ODP API. Credentials stay inside this layer and are never exposed to the LLM. The orchestrator talks to it over the **Model Context Protocol** via stdio.
 
 ## Technical Highlights
 ### LLM tools over the Model Context Protocol
