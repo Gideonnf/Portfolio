@@ -14,7 +14,7 @@ const { Content } = await render(entry);
 ---
 
 <BaseLayout title={`${entry.data.title} | Gideon Francis`}>
-  <article class="mt-12 mb-20">
+  <article class="mt-12 mb-20 px-6 max-w-4xl mx-auto">
     <div class="space-y-6 mb-12">
       <a href="/projects" class="text-sm text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors inline-flex items-center gap-1 group">
         <span class="group-hover:-translate-x-1 transition-transform">&larr;</span> Back to projects
@@ -62,8 +62,43 @@ const { Content } = await render(entry);
       </div>
     )}
 
+    {entry.data.itchUploadId && (
+      <div
+        class="itch-player mb-12 rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-950 aspect-[1600/980] shadow-2xl"
+        data-src={`https://itch.io/embed-upload/${entry.data.itchUploadId}?color=09090b`}
+        data-title={`Play ${entry.data.title} on itch.io`}
+      >
+        <button
+          type="button"
+          class="itch-play w-full h-full flex flex-col items-center justify-center gap-4 text-zinc-100 hover:bg-zinc-900 transition-colors group cursor-pointer"
+        >
+          <span class="w-20 h-20 rounded-full bg-indigo-600 group-hover:bg-indigo-500 group-hover:scale-105 transition flex items-center justify-center shadow-lg">
+            <svg viewBox="0 0 24 24" class="w-9 h-9 ml-1 fill-current" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+          <span class="font-mono text-sm tracking-wide">Play {entry.data.title}</span>
+          <span class="text-xs text-zinc-400">Game has sound. You may want to turn your volume down first.</span>
+        </button>
+      </div>
+    )}
+
     <div class="prose prose-zinc dark:prose-invert max-w-none">
       <Content />
     </div>
   </article>
 </BaseLayout>
+
+<script>
+  // Click-to-play: the itch.io game only loads (and starts its audio) once the visitor asks for it.
+  document.querySelectorAll<HTMLElement>('.itch-player').forEach((player) => {
+    player.querySelector('.itch-play')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = player.dataset.src ?? '';
+      iframe.title = player.dataset.title ?? '';
+      iframe.width = '100%';
+      iframe.height = '100%';
+      iframe.setAttribute('frameborder', '0');
+      iframe.allowFullscreen = true;
+      player.replaceChildren(iframe);
+    });
+  });
+</script>

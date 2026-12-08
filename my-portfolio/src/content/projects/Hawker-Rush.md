@@ -3,7 +3,7 @@ title: "Hawker Rush"
 description: "A fast-paced point-and-click cooking game developed in 6 days for the Singapore Heritage Game Jam."
 publishDate: "2020-07-25"
 tags: ["Unity", "C#", "WebGL", "GameJam"]
-itchGameId: "gideonnf/hawker-restaurant"
+itchUploadId: "2568571"
 isFeatured: false
 ---
 
