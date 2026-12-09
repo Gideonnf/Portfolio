@@ -2,6 +2,7 @@
 title: "Class Dismissed"
 description: "A first-person horror survival game made in Unreal Engine in 7 weeks during my overseas internship at Kajaani University of Applied Sciences, Finland."
 publishDate: "2019-08-01"
+thumbnail: "../../assets/projects/class-dismissed.png"
 tags: ["Unreal Engine", "Blueprints", "Internship", "Horror"]
 isFeatured: false
 ---

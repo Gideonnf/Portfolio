@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectThumbnail from '../../components/ProjectThumbnail.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -20,7 +21,8 @@ const { Content } = await render(entry);
         <span class="group-hover:-translate-x-1 transition-transform">&larr;</span> Back to projects
       </a>
       
-      <div class="space-y-4">
+      <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-6">
+      <div class="space-y-4 flex-1">
         <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
           {entry.data.title}
         </h1>
@@ -32,6 +34,8 @@ const { Content } = await render(entry);
             </span>
           ))}
         </div>
+      </div>
+      <ProjectThumbnail title={entry.data.title} thumbnail={entry.data.thumbnail} width={480} class="w-full sm:w-56 shrink-0 rounded-xl border border-zinc-200 dark:border-zinc-800 shadow-lg" />
       </div>
     </div>
 

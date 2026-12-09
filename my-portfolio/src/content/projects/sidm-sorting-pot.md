@@ -2,6 +2,7 @@
 title: "SIDM Sorting Pot"
 description: "An Augmented Reality course-matching application built under a strict 3-day crunch timeline."
 publishDate: "2019-01-05"
+thumbnail: "../../assets/projects/sidm-sorting-pot.png"
 tags: ["Unity", "AR", "Augmented Reality"]
 youtubeVideoId: "iC3cPTc8v4I"
 isFeatured: false

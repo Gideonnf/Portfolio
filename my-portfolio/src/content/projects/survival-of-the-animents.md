@@ -2,6 +2,7 @@
 title: "Survival of the Animents"
 description: "An arcade-style spell-slinging survival game built in Unity with an emphasis on team coordination."
 publishDate: "2019-11-01"
+thumbnail: "../../assets/projects/survival-of-the-animents.png"
 tags: ["Unity", "C#", "Game Dev"]
 youtubeVideoId: "CLFoKac9170"
 isFeatured: false

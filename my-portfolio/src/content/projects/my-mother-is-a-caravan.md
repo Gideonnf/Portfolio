@@ -2,6 +2,7 @@
 title: "My Mother is a Caravan?"
 description: "A roguelike action game made in 72 hours for Ludum Dare 46 on the theme 'Keep it Alive': drag your caravan-cursed mother through procedurally generated rooms to raise the gold to cure her."
 publishDate: "2020-04-20"
+thumbnail: "../../assets/projects/my-mother-is-a-caravan.png"
 tags: ["Unity", "C#", "WebGL", "GameJam", "Roguelike"]
 isFeatured: false
 ---

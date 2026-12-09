@@ -2,6 +2,7 @@
 title: "SIDM Escape"
 description: "An asymmetric co-op Virtual Reality puzzle game built as an interactive showcase for NYP Open House."
 publishDate: "2020-01-05"
+thumbnail: "../../assets/projects/sidm-escape.png"
 tags: ["Unity", "VR", "Virtual Reality"]
 youtubeVideoId: "50VnphuYngs"
 isFeatured: false
