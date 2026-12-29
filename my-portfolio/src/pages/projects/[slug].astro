@@ -15,21 +15,22 @@ const { Content } = await render(entry);
 ---
 
 <BaseLayout title={`${entry.data.title} | Gideon Francis`}>
-  <article class="mt-12 mb-20 px-6 max-w-4xl mx-auto">
+  <article class="mt-10 mb-20 max-w-4xl mx-auto">
     <div class="space-y-6 mb-12">
-      <a href="/projects" class="text-sm text-zinc-500 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors inline-flex items-center gap-1 group">
-        <span class="group-hover:-translate-x-1 transition-transform">&larr;</span> Back to projects
+      <a href="/projects" class="inline-flex items-center gap-2 min-h-11 px-4 py-2 -ml-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 text-base font-semibold text-zinc-700 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 transition-colors group">
+        <svg class="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        All projects
       </a>
       
       <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-6">
       <div class="space-y-4 flex-1">
-        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
+        <h1 class="font-sans text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
           {entry.data.title}
         </h1>
         
         <div class="flex flex-wrap gap-2">
           {entry.data.tags.map(tag => (
-            <span class="text-[10px] px-2 py-0.5 font-bold uppercase tracking-wider font-mono bg-zinc-100 dark:bg-zinc-800/50 text-zinc-600 dark:text-zinc-400 rounded border border-zinc-200 dark:border-zinc-700/50">
+            <span class="text-xs px-2 py-0.5 font-semibold font-mono bg-zinc-100 dark:bg-zinc-800/50 text-zinc-600 dark:text-zinc-400 rounded border border-zinc-200 dark:border-zinc-700/50">
               {tag}
             </span>
           ))}
@@ -85,7 +86,7 @@ const { Content } = await render(entry);
       </div>
     )}
 
-    <div class="prose prose-zinc dark:prose-invert max-w-none">
+    <div class="prose prose-zinc dark:prose-invert max-w-[68ch]">
       <Content />
     </div>
   </article>
